@@ -59,8 +59,9 @@ SENSORS: tuple[Desc, ...] = (
     Desc(key="temp_auger", translation_key="temp_auger", value=lambda d: d.get("tempSlimak"), **TEMP),
     Desc(key="temp_room", translation_key="temp_room", value=lambda d: d.get("tempPokoju"),
          available=lambda d: bool(d.get("roomSensorConnected")), **TEMP),
-    Desc(key="temp_flue", translation_key="temp_flue", value=lambda d: d.get("flueTemp"),
-         available=lambda d: bool(d.get("flueEnabled")), **TEMP),
+    # spaliny: takze bez czujnika wybranego w kreatorze, gdy podlaczony czujnik daje odczyt
+    Desc(key="temp_flue", translation_key="temp_flue", value=lambda d: d.get("flueTemp") if _ok(d.get("flueTemp")) else None,
+         available=lambda d: bool(d.get("flueEnabled")) or _ok(d.get("flueTemp")), **TEMP),
     Desc(key="temp_return", translation_key="temp_return", value=lambda d: d.get("tempPowrot") if _ok(d.get("tempPowrot")) else None,
          available=lambda d: bool(d.get("retSet")), **TEMP),
     Desc(key="temp_extra", translation_key="temp_extra", value=lambda d: d.get("tempExtra") if _ok(d.get("tempExtra")) else None,

@@ -14,6 +14,9 @@ ITEMS = (
     ("set_boiler_max_room", "tempPiecMaxRoomMode", "SET_PIEC_MAX_ROOM", 60, 85, 1),
 )
 
+# nastawy dostepne tylko przy danym wyposazeniu (bez CWU w kreatorze zadana CWU jest ukryta)
+NEEDS = {"set_water": lambda d: d.get("cwuSens") is not False}
+
 
 async def async_setup_entry(hass, entry, add):
     c = hass.data[DOMAIN][entry.entry_id]
@@ -28,7 +31,12 @@ class BoilerNumber(BoilerEntity, NumberEntity):
     def __init__(self, coordinator, key, field, cmd, lo, hi, step) -> None:
         super().__init__(coordinator, key)
         self._field, self._cmd = field, cmd
+        self._needs = NEEDS.get(key)
         self._attr_native_min_value, self._attr_native_max_value, self._attr_native_step = lo, hi, step
+
+    @property
+    def available(self) -> bool:
+        return super().available and (self._needs is None or self._needs(self.coordinator.data))
 
     @property
     def native_value(self):
