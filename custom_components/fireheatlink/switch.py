@@ -15,6 +15,8 @@ ITEMS = (
 
 async def async_setup_entry(hass, entry, add):
     c = hass.data[DOMAIN][entry.entry_id]
+    if c.is_th:                                           # od 1.2.0: wyswietlacz pokojowy nie ma tych encji
+        return
     add(BoilerSwitch(c, *i) for i in ITEMS)
 
 

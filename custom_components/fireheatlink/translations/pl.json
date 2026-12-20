@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Sterownik pieca",
-        "description": "Wpisz adres sterownika (boiler.local lub jego IP). Sterowniki w tej samej sieci są wykrywane automatycznie.",
+        "description": "Wpisz adres sterownika (boiler.local lub jego IP). Sterowniki w tej samej sieci są wykrywane automatycznie. Wyświetlacz pokojowy: termostat.local albo jego adres IP.",
         "data": {
           "host": "Adres"
         }
@@ -18,7 +18,7 @@
     },
     "abort": {
       "already_configured": "Ten sterownik jest już dodany.",
-      "not_boiler": "Znalezione urządzenie nie jest sterownikiem pieca."
+      "not_boiler": "Znalezione urządzenie nie jest sterownikiem pieca ani wyświetlaczem pokojowym."
     }
   },
   "entity": {
@@ -64,6 +64,35 @@
       },
       "temp_delta": {
         "name": "Różnica piec – powrót"
+      },
+      "th_curve": {
+        "name": "Zadana z krzywej"
+      },
+      "th_room": {
+        "name": "Temperatura pokoju"
+      },
+      "th_room_set": {
+        "name": "Zadana pokoju"
+      },
+      "th_outdoor": {
+        "name": "Temperatura na dworze"
+      },
+      "th_corr": {
+        "name": "Korekta z pokoju"
+      },
+      "th_device": {
+        "name": "Temperatura urządzenia"
+      },
+      "th_mode": {
+        "name": "Tryb termostatu",
+        "state": {
+          "off": "Wyłączony",
+          "room": "Zadana kotła wg pokoju",
+          "onoff": "Włącz/wyłącz piec",
+          "valve": "Zawór mieszający",
+          "boiler_curve": "Kocioł z krzywej",
+          "heat_pump": "Krzywa Home Assistant"
+        }
       }
     },
     "binary_sensor": {
@@ -112,7 +141,39 @@
       },
       "set_boiler_max_room": {
         "name": "Maks. temperatura pieca (tryb pokojowy)"
+      },
+      "th_room_set_num": {
+        "name": "Zadana pokoju"
+      },
+      "th_slope": {
+        "name": "Nachylenie krzywej"
+      },
+      "th_shift": {
+        "name": "Przesunięcie krzywej"
+      },
+      "th_min": {
+        "name": "Krzywa: najmniej"
+      },
+      "th_max": {
+        "name": "Krzywa: najwyżej"
+      },
+      "th_k": {
+        "name": "Korekta z pokoju (współczynnik)"
       }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wyświetlacz pokojowy",
+        "description": "Opcjonalnie: czujnik Home Assistant z aktualną temperaturą urządzenia (np. temperatura zasilania pompy ciepła). Trafia na wyświetlacz pokojowy obok zadanej z krzywej.",
+        "data": {
+          "ext_sensor": "Czujnik temperatury urządzenia"
+        }
+      }
+    },
+    "abort": {
+      "no_options": "To urządzenie nie ma opcji."
     }
   }
 }

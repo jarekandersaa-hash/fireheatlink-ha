@@ -30,8 +30,8 @@ class BoilerApi:
                 data = await r.json(content_type=None)
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
             raise BoilerError(str(e)) from e
-        if not isinstance(data, dict) or "tempPiec" not in data:
-            raise BoilerError("to nie jest sterownik pieca")
+        if not isinstance(data, dict) or ("tempPiec" not in data and not is_thermostat(data)):
+            raise BoilerError("to nie jest sterownik pieca ani wyswietlacz pokojowy")
         return data
 
     async def command(self, cmd: str) -> None:
@@ -43,8 +43,15 @@ class BoilerApi:
             raise BoilerError(str(e)) from e
 
 
+def is_thermostat(status: dict[str, Any]) -> bool:
+    """Od 1.2.0: wyswietlacz pokojowy (wlasne API, tryb pompy ciepla) zamiast sterownika pieca."""
+    return status.get("dev") == "thermostat"
+
+
 def device_uid(status: dict[str, Any], host: str) -> str:
-    """Stabilny identyfikator z tajnego tematu ntfy (haszowany, zeby sekret nie trafial do HA)."""
+    """Stabilny identyfikator z tajnego tematu ntfy (haszowany, zeby sekret nie trafial do HA); wyswietlacz: numer z MAC."""
+    if is_thermostat(status) and status.get("uid"):
+        return str(status["uid"])
     ntfy = status.get("ntfy") or ""
     if len(ntfy) >= 16:
         return hashlib.sha1(ntfy.encode()).hexdigest()[:12]

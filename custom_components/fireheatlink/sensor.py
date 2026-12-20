@@ -79,9 +79,31 @@ SENSORS: tuple[Desc, ...] = (
 )
 
 
+# od 1.2.0: wyswietlacz pokojowy (tryb pompy ciepla): zadana z krzywej grzewczej dla urzadzen zewnetrznych
+TH_MODES = ["off", "room", "onoff", "valve", "boiler_curve", "heat_pump"]
+
+
+def _th_mode(d: dict):
+    m = d.get("thMode")
+    return TH_MODES[m] if isinstance(m, int) and 0 <= m < len(TH_MODES) else None
+
+
+TH_SENSORS: tuple[Desc, ...] = (
+    Desc(key="th_curve", translation_key="th_curve", value=lambda d: d.get("curveTgt"),
+         available=lambda d: d.get("thMode") == 5, **TEMP),
+    Desc(key="th_room", translation_key="th_room", value=lambda d: d.get("room"), **TEMP),
+    Desc(key="th_room_set", translation_key="th_room_set", value=lambda d: d.get("roomSet"), **TEMP),
+    Desc(key="th_outdoor", translation_key="th_outdoor", value=lambda d: d.get("out"), **TEMP),
+    Desc(key="th_corr", translation_key="th_corr", device_class=SensorDeviceClass.TEMPERATURE, native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+         state_class=SensorStateClass.MEASUREMENT, value=lambda d: d.get("corr"), available=lambda d: d.get("thMode") == 5),
+    Desc(key="th_device", translation_key="th_device", value=lambda d: d.get("ext"), **TEMP),
+    Desc(key="th_mode", translation_key="th_mode", device_class=SensorDeviceClass.ENUM, options=TH_MODES, value=_th_mode),
+)
+
+
 async def async_setup_entry(hass, entry, add):
     c = hass.data[DOMAIN][entry.entry_id]
-    add(BoilerSensor(c, d) for d in SENSORS)
+    add(BoilerSensor(c, d) for d in (TH_SENSORS if c.is_th else SENSORS))
 
 
 class BoilerSensor(BoilerEntity, SensorEntity):

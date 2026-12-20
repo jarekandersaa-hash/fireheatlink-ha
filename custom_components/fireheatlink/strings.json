@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Boiler controller",
-        "description": "Enter the controller address (boiler.local or its IP). Controllers on the same network are found automatically.",
+        "description": "Enter the controller address (boiler.local or its IP) or the room display address (termostat.local). Devices on the same network are found automatically.",
         "data": {
           "host": "Address"
         }
@@ -18,7 +18,7 @@
     },
     "abort": {
       "already_configured": "This controller is already added.",
-      "not_boiler": "The device found is not a boiler controller."
+      "not_boiler": "The device found is not a boiler controller or a room display."
     }
   },
   "entity": {
@@ -64,6 +64,35 @@
       },
       "temp_delta": {
         "name": "Boiler minus return"
+      },
+      "th_curve": {
+        "name": "Curve target"
+      },
+      "th_room": {
+        "name": "Room temperature"
+      },
+      "th_room_set": {
+        "name": "Room setpoint"
+      },
+      "th_outdoor": {
+        "name": "Outdoor temperature"
+      },
+      "th_corr": {
+        "name": "Room correction"
+      },
+      "th_device": {
+        "name": "Device temperature"
+      },
+      "th_mode": {
+        "name": "Thermostat mode",
+        "state": {
+          "off": "Off",
+          "room": "Boiler setpoint from room",
+          "onoff": "Boiler on/off",
+          "valve": "Mixing valve",
+          "boiler_curve": "Boiler curve",
+          "heat_pump": "Home Assistant curve"
+        }
       }
     },
     "binary_sensor": {
@@ -112,7 +141,39 @@
       },
       "set_boiler_max_room": {
         "name": "Max boiler temperature (room mode)"
+      },
+      "th_room_set_num": {
+        "name": "Room setpoint"
+      },
+      "th_slope": {
+        "name": "Curve slope"
+      },
+      "th_shift": {
+        "name": "Curve offset"
+      },
+      "th_min": {
+        "name": "Curve minimum"
+      },
+      "th_max": {
+        "name": "Curve maximum"
+      },
+      "th_k": {
+        "name": "Room correction factor"
       }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Room display",
+        "description": "Optional: a Home Assistant sensor with the current device temperature (e.g. heat pump flow temperature). It is sent to the room display and shown next to the curve target.",
+        "data": {
+          "ext_sensor": "Device temperature sensor"
+        }
+      }
+    },
+    "abort": {
+      "no_options": "This device has no options."
     }
   }
 }
